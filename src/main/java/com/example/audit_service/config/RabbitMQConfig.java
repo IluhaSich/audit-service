@@ -1,25 +1,15 @@
 package com.example.audit_service.config;
 
-import org.springframework.amqp.support.converter.SimpleMessageConverter;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import java.util.List;
 
 
 @Configuration
 public class RabbitMQConfig {
-
     @Bean
-    public SimpleMessageConverter messageConverter() {
-        SimpleMessageConverter converter = new SimpleMessageConverter();
-        converter.setAllowedListPatterns(List.of(
-                "com.example.events_contract.events.*",
-                "java.util.*",
-                "java.util.Collections$*",
-                "java.util.ImmutableCollections$*",
-                "java.util.CollSer"
-        ));
-        return converter;
+    public Jackson2JsonMessageConverter messageConverter() {
+        return new Jackson2JsonMessageConverter(new ObjectMapper().findAndRegisterModules());
     }
 }
