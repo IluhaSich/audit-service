@@ -47,7 +47,7 @@
         <dependency>
             <groupId>com.example</groupId>
             <artifactId>events-contract</artifactId>
-            <version>1.07</version>
+            <version>1.08</version>
             <scope>system</scope>
             <systemPath>${project.basedir}/lib/events-contract.jar</systemPath>
         </dependency>

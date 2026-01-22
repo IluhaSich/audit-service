@@ -1,5 +1,6 @@
 package com.example.audit_service.listeners;
 
+import com.example.events_contract.events.DelicacyAnalyzedEvent;
 import com.example.events_contract.events.DelicacyDeletedEvent;
 import com.rabbitmq.client.Channel;
 import com.example.events_contract.events.DelicacyCreatedEvent;
@@ -101,4 +102,21 @@ public class DelicacyEventListener {
         log.error("!!! Received message in DLQ: {}", failedMessage);
         // Здесь может быть логика оповещения администраторов
     }
+
+
+    @RabbitListener(
+            bindings = @QueueBinding(
+                    value = @Queue(name = "q.audit.delicacy.analytics", durable = "true"),
+                    exchange = @Exchange(name = "delicacy-analytics-fanout", type = "fanout")
+            )
+    )
+    public void handleAnalytics(DelicacyAnalyzedEvent event) {
+        log.info(
+                "AUDIT: Delicacy {} analyzed. Score={}, Verdict={}",
+                event.delicacyId(),
+                event.score(),
+                event.verdict()
+        );
+    }
+
 }
